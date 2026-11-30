@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+data/predictions.db
+.streamlit/secrets.toml

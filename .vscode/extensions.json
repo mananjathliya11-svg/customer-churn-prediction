@@ -1,0 +1,9 @@
+{
+    // VS Code will prompt you to install these when you open the project
+    "recommendations": [
+        "ms-python.python",          // Python language support
+        "ms-python.pylance",         // Fast IntelliSense & type checking
+        "ms-python.debugpy",         // Python debugger
+        "njpwerner.autodocstring"    // Auto-generate docstrings (Ctrl+Shift+2)
+    ]
+}

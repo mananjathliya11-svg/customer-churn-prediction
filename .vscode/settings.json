@@ -1,0 +1,29 @@
+{
+    // Point VS Code to the venv Python interpreter automatically
+    "python.defaultInterpreterPath": "${workspaceFolder}/venv/Scripts/python.exe",
+
+    // Auto-activate venv in every new terminal
+    "python.terminal.activateEnvironment": true,
+
+    // Format on save using autopep8 (built-in, no extra install needed)
+    "editor.formatOnSave": true,
+    "[python]": {
+        "editor.defaultFormatter": "ms-python.python"
+    },
+
+    // Show rulers at 79 chars (PEP8 style)
+    "editor.rulers": [79],
+
+    // Linting
+    "python.linting.enabled": true,
+
+    // Explorer: hide venv clutter from sidebar
+    "files.exclude": {
+        "**/__pycache__": true,
+        "**/*.pyc": true,
+        "**/venv": false
+    },
+
+    // Terminal opens at project root
+    "terminal.integrated.cwd": "${workspaceFolder}"
+}
