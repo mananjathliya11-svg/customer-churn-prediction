@@ -3,7 +3,7 @@
 // Example: "https://churnguard-api.onrender.com"
 
 window.CHURNGUARD_CONFIG = {
-  RENDER_API_URL: "",
+  RENDER_API_URL: "https://churnguard-api-vk2y.onrender.com",
 };
 
 function getApiBaseUrl() {
