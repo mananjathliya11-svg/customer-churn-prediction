@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChurnGuard AI — Customer Churn Prediction &amp; Retention Analytics</title>
+  <meta
+    name="description"
+    content="Intelligent Customer Churn Prediction and Retention Analytics platform. Explore churn insights, compare ML models, and predict customer churn for any business dataset."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <button type="button" class="brand" data-nav="overview" aria-label="ChurnGuard AI Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M3 3v18h18" />
+            <path d="M7 14l4-4 4 3 5-7" />
+          </svg>
+        </span>
+        <span class="brand-text">ChurnGuard <strong>AI</strong></span>
+      </button>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <button type="button" class="nav-btn active" data-nav="overview">Overview</button>
+        <button type="button" class="nav-btn" data-nav="eda">EDA &amp; Insights</button>
+        <button type="button" class="nav-btn" data-nav="models">Model Results</button>
+        <button type="button" class="nav-btn" data-nav="predict">
+          Predict Churn <span class="lock-tag" data-lock-tag>🔒</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav="universal">
+          Any Company <span class="lock-tag" data-lock-tag>🔒</span>
+        </button>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="apiStatusBtn" class="api-pill" title="Configure Backend API">
+          <span class="dot" id="apiDot"></span>
+          <span id="apiStatusText">Checking API...</span>
+        </button>
+
+        <div id="guestActions" class="auth-buttons">
+          <button type="button" class="btn btn-ghost" id="openLoginBtn">Sign in</button>
+          <button type="button" class="btn btn-primary" id="openSignupBtn">Get started</button>
+        </div>
+
+        <div id="userActions" class="user-menu hidden">
+          <button type="button" class="profile-chip" data-nav="profile" id="profileChipBtn">
+            <span class="avatar" id="navAvatar">U</span>
+            <span id="navUserName">Account</span>
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">Sign out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== VIEW: OVERVIEW (PUBLIC) ==================== -->
+    <section id="view-overview" class="view active">
+      <div class="hero">
+        <div class="hero-content">
+          <span class="eyebrow">Intelligent Retention Analytics</span>
+          <h1>Predict Customer Churn Before It Happens</h1>
+          <p>
+            Explore real telecom churn patterns openly, compare three machine learning models,
+            and sign in to predict churn risk for individual customers or <strong>any company dataset</strong>
+            (Spotify, SaaS, Banking, E-commerce).
+          </p>
+          <div class="hero-cta">
+            <button type="button" class="btn btn-primary btn-lg" data-nav="universal">
+              Try Any-Company Predictor
+            </button>
+            <button type="button" class="btn btn-outline btn-lg" data-nav="predict">
+              Telco Live Predictor
+            </button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="mini-stat-card">
+            <span class="mini-label">Top Model Selected</span>
+            <strong class="mini-value">Logistic Regression</strong>
+            <span class="mini-sub">81.55% Test Accuracy • 62.43% F1-Score</span>
+          </div>
+          <div class="mini-stat-card">
+            <span class="mini-label">Key Retention Signal</span>
+            <strong class="mini-value">Contract &amp; Tenure</strong>
+            <span class="mini-sub">Month-to-month &lt; 12m accounts carry highest risk</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <span class="kpi-label">Total Customers Analyzed</span>
+          <strong class="kpi-value" id="kpiTotal">7,043</strong>
+          <span class="kpi-foot">IBM Telco Benchmark</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Overall Churn Rate</span>
+          <strong class="kpi-value text-danger" id="kpiChurnRate">26.54%</strong>
+          <span class="kpi-foot" id="kpiChurnedCount">1,869 customers left</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Retained Customers</span>
+          <strong class="kpi-value text-success" id="kpiRetained">5,174</strong>
+          <span class="kpi-foot">73.46% retention baseline</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Avg Monthly Charge</span>
+          <strong class="kpi-value" id="kpiAvgCharge">$64.76</strong>
+          <span class="kpi-foot">Higher bills correlate with churn</span>
+        </article>
+      </div>
+
+      <div class="section-header">
+        <h2>How the Platform Works</h2>
+        <p>Browse analytics freely — sign in once to unlock live ML predictions and custom dataset training.</p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-num">01</span>
+          <h3>Clean &amp; Preprocess</h3>
+          <p>Fixes missing values, encodes categorical attributes, and scales numeric features automatically.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">02</span>
+          <h3>Visual Insights (EDA)</h3>
+          <p>Uncovers high-risk segments across contract types, tenure cohorts, and monthly billing tiers.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">03</span>
+          <h3>Model Comparison</h3>
+          <p>Evaluates Logistic Regression, Decision Tree, and Random Forest using F1-Score and Confusion Matrices.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">04</span>
+          <h3>Predict &amp; Retain</h3>
+          <p>Scores churn probability and generates actionable retention strategies for high-risk accounts.</p>
+        </article>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Sample Customer Records</h3>
+            <p class="muted">Live preview from the Telco benchmark dataset</p>
+          </div>
+          <span class="pill">Public Preview</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="overviewSampleTable">
+            <thead>
+              <tr>
+                <th>Customer ID</th>
+                <th>Gender</th>
+                <th>Tenure</th>
+                <th>Contract</th>
+                <th>Internet</th>
+                <th>Monthly ($)</th>
+                <th>Churn</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>7590-VHVEG</td><td>Female</td><td>1 mo</td><td>Month-to-month</td><td>DSL</td><td>$29.85</td><td><span class="tag tag-no">No</span></td>
+              </tr>
+              <tr>
+                <td>5575-GNVDE</td><td>Male</td><td>34 mo</td><td>One year</td><td>DSL</td><td>$56.95</td><td><span class="tag tag-no">No</span></td>
+              </tr>
+              <tr>
+                <td>3668-QPYBK</td><td>Male</td><td>2 mo</td><td>Month-to-month</td><td>DSL</td><td>$53.85</td><td><span class="tag tag-yes">Yes</span></td>
+              </tr>
+              <tr>
+                <td>9237-HQITU</td><td>Female</td><td>2 mo</td><td>Month-to-month</td><td>Fiber optic</td><td>$70.70</td><td><span class="tag tag-yes">Yes</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: EDA & INSIGHTS (PUBLIC) ==================== -->
+    <section id="view-eda" class="view">
+      <div class="page-title">
+        <h2>Exploratory Data Analysis &amp; Churn Drivers</h2>
+        <p>Public analytics generated from 7,043 customer profiles — no login required to inspect.</p>
+      </div>
+
+      <div class="charts-grid">
+        <article class="card chart-card">
+          <h3>Customer Churn Distribution</h3>
+          <img src="assets/charts/churn_distribution.png" alt="Churn Distribution Chart" />
+          <p class="chart-note">5,174 customers stayed while 1,869 (26.54%) churned.</p>
+        </article>
+
+        <article class="card chart-card">
+          <h3>Churn Rate by Contract Type</h3>
+          <img src="assets/charts/churn_by_contract.png" alt="Churn by Contract Type Chart" />
+          <p class="chart-note">Month-to-month subscribers churn dramatically more than 1-year or 2-year contracts.</p>
+        </article>
+
+        <article class="card chart-card">
+          <h3>Tenure Distribution by Churn</h3>
+          <img src="assets/charts/tenure_vs_churn.png" alt="Tenure Distribution by Churn Chart" loading="lazy" />
+          <p class="chart-note">New customers in months 0–12 represent the sharpest churn concentration.</p>
+        </article>
+
+        <article class="card chart-card">
+          <h3>Monthly Charges vs Churn</h3>
+          <img src="assets/charts/monthly_charges_vs_churn.png" alt="Monthly Charges vs Churn Chart" loading="lazy" />
+          <p class="chart-note">Customers who churned paid a noticeably higher median monthly bill.</p>
+        </article>
+
+        <article class="card chart-card">
+          <h3>Feature Correlation Heatmap</h3>
+          <img src="assets/charts/correlation_heatmap.png" alt="Feature Correlation Heatmap" loading="lazy" />
+          <p class="chart-note">Longer tenure correlates negatively with churn; higher monthly charges correlate positively.</p>
+        </article>
+
+        <article class="card chart-card">
+          <h3>Top Predictive Features</h3>
+          <img src="assets/charts/feature_importance.png" alt="Feature Importance Chart" loading="lazy" />
+          <p class="chart-note">TotalCharges, MonthlyCharges, tenure, and Contract rank as top predictors.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: MODEL RESULTS (PUBLIC) ==================== -->
+    <section id="view-models" class="view">
+      <div class="page-title">
+        <h2>Machine Learning Model Evaluation</h2>
+        <p>Evaluated on 1,409 unseen test customers (20% stratified holdout).</p>
+      </div>
+
+      <div class="winner-banner">
+        <div>
+          <span class="pill pill-blue">Best Model Selected</span>
+          <h3 id="bestModelTitle">Logistic Regression — 81.55% Accuracy | 62.43% F1-Score</h3>
+          <p>Balanced precision (67.71%) and recall (57.91%) without overfitting the training set.</p>
+        </div>
+        <button type="button" class="btn btn-primary" data-nav="predict">Use This Model →</button>
+      </div>
+
+      <div class="card">
+        <h3>Evaluation Metrics Comparison (%)</h3>
+        <div class="table-wrap">
+          <table class="data-table" id="modelResultsTable">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Accuracy (%)</th>
+                <th>Precision (%)</th>
+                <th>Recall (%)</th>
+                <th>F1-Score (%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-highlight">
+                <td><strong>Logistic Regression</strong></td><td>81.55</td><td>67.71</td><td>57.91</td><td><strong>62.43</strong></td>
+              </tr>
+              <tr>
+                <td>Decision Tree (max_depth=6)</td><td>79.91</td><td>62.93</td><td>58.71</td><td>60.75</td>
+              </tr>
+              <tr>
+                <td>Random Forest (100 trees)</td><td>79.56</td><td>65.80</td><td>47.45</td><td>55.14</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <article class="card chart-card">
+          <h3>Metrics Comparison Chart</h3>
+          <img src="assets/charts/model_comparison.png" alt="Model Comparison Bar Chart" loading="lazy" />
+        </article>
+        <article class="card chart-card">
+          <h3>Confusion Matrices</h3>
+          <img src="assets/charts/confusion_matrices.png" alt="Confusion Matrices Comparison" loading="lazy" />
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: PREDICT TELCO (GATED) ==================== -->
+    <section id="view-predict" class="view">
+      <div class="page-title">
+        <h2>Telco Customer Churn Predictor</h2>
+        <p>Score an individual customer or upload a Telco-format CSV file for batch predictions.</p>
+      </div>
+
+      <!-- Lock Gate shown when signed out -->
+      <div class="auth-gate card" data-auth-gate>
+        <div class="gate-icon">🔒</div>
+        <h3>Sign in to Run Live Predictions</h3>
+        <p>
+          Browsing analytics is open to everyone. Create a free account or sign in to run live
+          customer predictions, download batch results, and save prediction history to your profile.
+        </p>
+        <div class="gate-actions">
+          <button type="button" class="btn btn-primary" data-open-auth="login">Sign in</button>
+          <button type="button" class="btn btn-outline" data-open-auth="signup">Create free account</button>
+        </div>
+      </div>
+
+      <!-- Unlocked Content -->
+      <div class="protected-area hidden" data-protected>
+        <div class="tabs-bar">
+          <button type="button" class="subtab active" data-subtab="telco-single">Single Customer Form</button>
+          <button type="button" class="subtab" data-subtab="telco-batch">Batch CSV Upload</button>
+        </div>
+
+        <div id="subtab-telco-single" class="subtab-panel active">
+          <form id="telcoForm" class="card">
+            <div class="form-grid-3">
+              <label>Gender
+                <select name="gender">
+                  <option value="Female">Female</option>
+                  <option value="Male">Male</option>
+                </select>
+              </label>
+              <label>Senior Citizen
+                <select name="SeniorCitizen">
+                  <option value="0">No</option>
+                  <option value="1">Yes</option>
+                </select>
+              </label>
+              <label>Partner
+                <select name="Partner">
+                  <option value="No">No</option>
+                  <option value="Yes">Yes</option>
+                </select>
+              </label>
+              <label>Dependents
+                <select name="Dependents">
+                  <option value="No">No</option>
+                  <option value="Yes">Yes</option>
+                </select>
+              </label>
+              <label>Tenure (Months)
+                <input type="number" name="tenure" min="0" max="72" value="4" required />
+              </label>
+              <label>Phone Service
+                <select name="PhoneService">
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+              </label>
+              <label>Multiple Lines
+                <select name="MultipleLines">
+                  <option value="No">No</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No phone service">No phone service</option>
+                </select>
+              </label>
+              <label>Internet Service
+                <select name="InternetService">
+                  <option value="Fiber optic">Fiber optic</option>
+                  <option value="DSL">DSL</option>
+                  <option value="No">No</option>
+                </select>
+              </label>
+              <label>Online Security
+                <select name="OnlineSecurity">
+                  <option value="No">No</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No internet service">No internet service</option>
+                </select>
+              </label>
+              <label>Online Backup
+                <select name="OnlineBackup">
+                  <option value="No">No</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No internet service">No internet service</option>
+                </select>
+              </label>
+              <label>Device Protection
+                <select name="DeviceProtection">
+                  <option value="No">No</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No internet service">No internet service</option>
+                </select>
+              </label>
+              <label>Tech Support
+                <select name="TechSupport">
+                  <option value="No">No</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No internet service">No internet service</option>
+                </select>
+              </label>
+              <label>Streaming TV
+                <select name="StreamingTV">
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                  <option value="No internet service">No internet service</option>
+                </select>
+              </label>
+              <label>Streaming Movies
+                <select name="StreamingMovies">
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                  <option value="No internet service">No internet service</option>
+                </select>
+              </label>
+              <label>Contract Type
+                <select name="Contract">
+                  <option value="Month-to-month">Month-to-month</option>
+                  <option value="One year">One year</option>
+                  <option value="Two year">Two year</option>
+                </select>
+              </label>
+              <label>Paperless Billing
+                <select name="PaperlessBilling">
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+              </label>
+              <label>Payment Method
+                <select name="PaymentMethod">
+                  <option value="Electronic check">Electronic check</option>
+                  <option value="Mailed check">Mailed check</option>
+                  <option value="Bank transfer (automatic)">Bank transfer (automatic)</option>
+                  <option value="Credit card (automatic)">Credit card (automatic)</option>
+                </select>
+              </label>
+              <label>Monthly Charges ($)
+                <input type="number" step="0.5" min="0" max="250" name="MonthlyCharges" value="84.5" required />
+              </label>
+              <label>Total Charges ($)
+                <input type="number" step="1" min="0" max="20000" name="TotalCharges" value="338" required />
+              </label>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-lg">Predict Churn Risk</button>
+            </div>
+          </form>
+
+          <div id="telcoSingleResult" class="hidden"></div>
+        </div>
+
+        <div id="subtab-telco-batch" class="subtab-panel">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Upload Telco CSV File</h3>
+                <p class="muted">Upload customer rows matching the Telco schema (`customerID` and `Churn` are optional).</p>
+              </div>
+              <button type="button" class="btn btn-outline" id="downloadTelcoTemplateBtn">Download Sample CSV</button>
+            </div>
+            <form id="telcoBatchForm" class="upload-row">
+              <input type="file" id="telcoBatchFile" accept=".csv" required />
+              <button type="submit" class="btn btn-primary">Score Uploaded CSV</button>
+            </form>
+            <div id="telcoBatchResult" class="hidden"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: ANY COMPANY UNIVERSAL (GATED) ==================== -->
+    <section id="view-universal" class="view">
+      <div class="page-title">
+        <h2>Universal Churn Predictor (Any Company)</h2>
+        <p>Upload customer data from Spotify, Banking, SaaS, Gym, or E-commerce in CSV, TSV, or JSON format.</p>
+      </div>
+
+      <!-- Lock Gate -->
+      <div class="auth-gate card" data-auth-gate>
+        <div class="gate-icon">🔒</div>
+        <h3>Sign in to Train &amp; Predict on Your Company Data</h3>
+        <p>
+          Log in to upload any CSV/TSV/JSON dataset (or launch our 1-click Spotify Streaming Demo),
+          compare 3 ML models on your business columns, and download scored predictions.
+        </p>
+        <div class="gate-actions">
+          <button type="button" class="btn btn-primary" data-open-auth="login">Sign in</button>
+          <button type="button" class="btn btn-outline" data-open-auth="signup">Create free account</button>
+        </div>
+      </div>
+
+      <!-- Unlocked Universal Workflow -->
+      <div class="protected-area hidden" data-protected>
+        <div class="card">
+          <span class="step-pill">Step 1 • Load Your Dataset</span>
+          <div class="universal-load-grid">
+            <form id="universalUploadForm" class="upload-stack">
+              <label>File Format
+                <select id="uniFileFormat">
+                  <option value="Auto-detect">Auto-detect</option>
+                  <option value="CSV (Comma-separated)">CSV (Comma-separated)</option>
+                  <option value="Semicolon CSV (;)">Semicolon CSV (;)</option>
+                  <option value="TSV (Tab-separated)">TSV (Tab-separated)</option>
+                  <option value="JSON (.json)">JSON (.json)</option>
+                </select>
+              </label>
+              <label>Upload Historical Customer File (CSV, TSV, JSON)
+                <input type="file" id="uniFileInput" accept=".csv,.tsv,.txt,.json" required />
+              </label>
+              <button type="submit" class="btn btn-primary">Load Uploaded File</button>
+            </form>
+
+            <div class="demo-box">
+              <h4>No file ready? Test instantly:</h4>
+              <p class="muted">Try a realistic multi-feature dataset in one click.</p>
+              <button type="button" class="btn btn-outline btn-block" id="loadSpotifyDemoBtn">
+                🎵 Load Spotify Streaming Demo (600 rows)
+              </button>
+              <button type="button" class="btn btn-outline btn-block" id="loadTelcoDemoBtn">
+                📡 Load Telco Churn Demo (7,043 rows)
+              </button>
+            </div>
+          </div>
+          <div id="uniPreviewBox" class="hidden"></div>
+        </div>
+
+        <div id="uniTrainCard" class="card hidden">
+          <span class="step-pill">Step 2 • Configure Target &amp; Train Models</span>
+          <div class="form-grid-3">
+            <label>Target Column (what to predict)
+              <select id="uniTargetCol"></select>
+            </label>
+            <label>Value meaning "Churned"
+              <select id="uniPositiveLabel"></select>
+            </label>
+            <label>Columns to Ignore (comma-separated IDs)
+              <input type="text" id="uniDropCols" placeholder="e.g. subscriber_id" />
+            </label>
+          </div>
+          <div class="form-actions">
+            <button type="button" id="uniTrainBtn" class="btn btn-primary btn-lg">
+              Train &amp; Compare 3 ML Models
+            </button>
+          </div>
+        </div>
+
+        <div id="uniResultsCard" class="card hidden">
+          <span class="step-pill">Step 3 • Custom Model Results &amp; Churn Drivers</span>
+          <div class="kpi-grid" id="uniKpiGrid"></div>
+          <div class="split-2">
+            <div>
+              <h4>Model Comparison (%)</h4>
+              <div class="table-wrap" id="uniModelTableWrap"></div>
+            </div>
+            <div>
+              <h4>Top Churn Drivers in Your Data</h4>
+              <div id="uniImportanceBars" class="bars-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="uniPredictCard" class="card hidden">
+          <span class="step-pill">Step 4 • Predict Your Customers</span>
+          <div class="tabs-bar">
+            <button type="button" class="subtab active" data-subtab="uni-one">Single Customer Form</button>
+            <button type="button" class="subtab" data-subtab="uni-many">Batch Score New File</button>
+          </div>
+
+          <div id="subtab-uni-one" class="subtab-panel active">
+            <form id="uniDynamicForm">
+              <div id="uniDynamicFields" class="form-grid-3"></div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-lg">Predict Custom Customer</button>
+              </div>
+            </form>
+            <div id="uniSingleResult" class="hidden"></div>
+          </div>
+
+          <div id="subtab-uni-many" class="subtab-panel">
+            <form id="uniBatchForm" class="upload-row">
+              <select id="uniBatchFmt">
+                <option value="Auto-detect">Auto-detect</option>
+                <option value="CSV (Comma-separated)">CSV (Comma-separated)</option>
+                <option value="Semicolon CSV (;)">Semicolon CSV (;)</option>
+                <option value="TSV (Tab-separated)">TSV (Tab-separated)</option>
+                <option value="JSON (.json)">JSON (.json)</option>
+              </select>
+              <input type="file" id="uniBatchFile" accept=".csv,.tsv,.txt,.json" required />
+              <button type="submit" class="btn btn-primary">Predict Batch File</button>
+            </form>
+            <div id="uniBatchResult" class="hidden"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: PROFILE & HISTORY ==================== -->
+    <section id="view-profile" class="view">
+      <div class="page-title">
+        <h2>My Profile &amp; Prediction History</h2>
+        <p>Manage your account details and review predictions saved to your profile.</p>
+      </div>
+
+      <div class="split-2">
+        <div class="card">
+          <div class="profile-header">
+            <div class="avatar avatar-lg" id="profileAvatar">U</div>
+            <div>
+              <h3 id="profileDisplayName">User</h3>
+              <p class="muted" id="profileDisplayEmail">user@example.com</p>
+            </div>
+          </div>
+          <form id="profileUpdateForm" class="stack-form">
+            <label>Full Name
+              <input type="text" id="profNameInput" required />
+            </label>
+            <label>Company / Organization
+              <input type="text" id="profCompanyInput" placeholder="e.g. Spotify, Acme Corp, B.Tech Project" />
+            </label>
+            <button type="submit" class="btn btn-primary">Save Profile</button>
+            <p class="form-feedback" id="profileSaveMsg"></p>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Activity Summary</h3>
+          <div class="kpi-grid kpi-grid-2">
+            <div class="kpi-card">
+              <span class="kpi-label">Total Predictions</span>
+              <strong class="kpi-value" id="profTotalPreds">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">High-Risk Flagged</span>
+              <strong class="kpi-value text-danger" id="profHighRisk">0</strong>
+            </div>
+          </div>
+          <p class="muted" style="margin-top: 1rem;">
+            Every single or batch prediction you run is stored securely under your account in SQLite.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Recent Predictions</h3>
+        <div class="table-wrap" id="profileHistoryWrap">
+          <p class="muted">No predictions recorded yet.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>ChurnGuard AI</strong> • Customer Churn Prediction &amp; Retention Analytics</span>
+      <span>Built with FastAPI, Scikit-learn, Pandas &amp; Vercel</span>
+    </div>
+  </footer>
+
+  <!-- Auth Modal (<dialog> with Esc & Backdrop Light Dismiss) -->
+  <dialog id="authDialog" class="modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" data-auth-tab="login">Sign in</button>
+          <button type="button" class="auth-tab" data-auth-tab="signup">Create account</button>
+        </div>
+        <button type="button" class="icon-close" id="closeAuthBtn" aria-label="Close dialog">✕</button>
+      </div>
+
+      <form id="loginForm" class="stack-form">
+        <label>Email
+          <input type="email" id="loginEmail" autocomplete="email" placeholder="you@company.com" required />
+        </label>
+        <label>Password
+          <input type="password" id="loginPassword" autocomplete="current-password" minlength="6" placeholder="••••••••" required />
+        </label>
+        <p class="form-error" id="loginError"></p>
+        <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+      </form>
+
+      <form id="signupForm" class="stack-form hidden">
+        <label>Full Name
+          <input type="text" id="signupName" autocomplete="name" placeholder="Manan Jathliya" required />
+        </label>
+        <label>Email
+          <input type="email" id="signupEmail" autocomplete="email" placeholder="you@company.com" required />
+        </label>
+        <label>Company / Project (Optional)
+          <input type="text" id="signupCompany" autocomplete="organization" placeholder="Spotify / B.Tech" />
+        </label>
+        <label>Password (min 6 characters)
+          <input type="password" id="signupPassword" autocomplete="new-password" minlength="6" placeholder="Create a password" required />
+        </label>
+        <p class="form-error" id="signupError"></p>
+        <button type="submit" class="btn btn-primary btn-block">Create free account</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- API Connection Modal -->
+  <dialog id="apiDialog" class="modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Backend API Connection</h3>
+        <button type="button" class="icon-close" id="closeApiBtn" aria-label="Close dialog">✕</button>
+      </div>
+      <p class="muted">
+        Public charts and metrics work anywhere. For Login, Sign Up, and Live Predictions on Vercel,
+        connect your deployed Render FastAPI URL below.
+      </p>
+      <form id="apiConfigForm" class="stack-form">
+        <label>API Base URL
+          <input type="url" id="apiUrlInput" placeholder="https://churnguard-api.onrender.com" />
+        </label>
+        <div class="gate-actions">
+          <button type="submit" class="btn btn-primary">Save &amp; Test</button>
+          <button type="button" class="btn btn-ghost" id="resetApiBtn">Reset to Auto</button>
+        </div>
+        <p class="form-feedback" id="apiConfigMsg"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

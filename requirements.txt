@@ -1,16 +1,15 @@
-# Core data science libraries
+# Core data science & ML
 pandas>=2.2.2
 numpy>=1.26.4
-
-# Machine learning
 scikit-learn>=1.5.1
-
-# Visualization
 matplotlib>=3.9.1
 seaborn>=0.13.2
-
-# Model persistence
 joblib>=1.4.2
 
-# Dashboard
+# Web API (Render / local backend)
+fastapi>=0.115.0
+uvicorn>=0.30.0
+python-multipart>=0.0.9
+
+# Streamlit Dashboard (optional local/Streamlit Cloud UI)
 streamlit>=1.37.0

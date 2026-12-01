@@ -1,6 +1,16 @@
-# Intelligent Customer Churn Prediction and Retention Analytics System
+# ChurnGuard AI — Intelligent Customer Churn Prediction & Retention Analytics
 
-A B.Tech Final-Year Machine Learning project that predicts whether a telecom customer is likely to leave (churn), compares multiple classification models, and provides an interactive **Streamlit web dashboard** for insights, single-customer prediction, retention suggestions, and batch CSV predictions.
+A full-stack Machine Learning web application that predicts whether customers will churn, compares multiple classification models, and supports **both** the IBM Telco benchmark and **Universal Any-Company Mode** (Spotify, Banking, SaaS, E-commerce) in CSV, TSV, or JSON format.
+
+---
+
+## Architecture
+
+- **Frontend (Vercel `*.vercel.app`):** Modern HTML5 / CSS3 / JavaScript web app (`frontend/`)
+  - **Public Pages (No Login Required):** Overview KPIs, EDA & Insights charts, Model Comparison results
+  - **Protected Features (Sign Up / Login / Profile):** Telco Single & Batch Predictor, Universal Any-Company Auto-ML Trainer & Predictor, User Profile & Prediction History
+- **REST API Backend (Render / Local):** FastAPI (`api.py`) + SQLite user auth (`PBKDF2-HMAC-SHA256`) + Scikit-learn ML pipeline (`src/`)
+- **Optional Local Dashboard:** Streamlit UI (`app.py`)
 
 ---
 
@@ -8,40 +18,38 @@ A B.Tech Final-Year Machine Learning project that predicts whether a telecom cus
 
 ```text
 churn-prediction/
+├── frontend/                  # Vercel static website
+│   ├── index.html
+│   ├── styles.css
+│   ├── config.js              # Set deployed Render API URL here
+│   ├── app.js
+│   └── assets/charts/         # Public EDA & model evaluation charts
+├── src/                       # Modular ML pipeline
+│   ├── data_loader.py
+│   ├── preprocess.py
+│   ├── eda.py
+│   ├── feature_selector.py
+│   ├── train_models.py
+│   ├── evaluate.py
+│   ├── predict.py
+│   └── universal_churn.py
 ├── data/
-│   ├── customer_churn.csv       # IBM Telco Customer Churn dataset (7,043 rows)
-│   └── eda_charts/              # Generated EDA & evaluation charts (.png)
+│   ├── customer_churn.csv
+│   └── eda_charts/
 ├── models/
-│   ├── churn_model.joblib       # Saved best model bundle (model + scaler + encoders)
-│   └── model_results.csv        # Test metrics comparison table
-├── src/
-│   ├── __init__.py
-│   ├── data_loader.py           # Load dataset and display summary
-│   ├── preprocess.py            # Cleaning, encoding, scaling, 80/20 split
-│   ├── eda.py                   # Exploratory Data Analysis charts
-│   ├── feature_selector.py      # Random Forest feature importance ranking
-│   ├── train_models.py          # Train Logistic Regression, Decision Tree, Random Forest
-│   ├── evaluate.py              # Evaluate metrics, confusion matrices, save best model
-│   ├── predict.py               # Single & batch prediction + optional SQLite logging
-│   └── universal_churn.py       # Auto-ML pipeline for ANY company CSV/TSV/JSON dataset
-├── app.py                       # Streamlit web app (Telco + Universal Any-Company Mode)
+│   ├── churn_model.joblib
+│   └── model_results.csv
+├── api.py                     # FastAPI REST backend + local static server
+├── app.py                     # Streamlit dashboard (optional)
+├── vercel.json                # Vercel configuration (serves frontend/)
+├── render.yaml                # Render deployment blueprint for api.py
 ├── requirements.txt
-└── README.md
+└── requirements-api.txt
 ```
 
 ---
 
-## Tech Stack
-
-- **Language:** Python 3.10+
-- **Data & ML:** Pandas, NumPy, Scikit-learn, Joblib
-- **Visualization:** Matplotlib, Seaborn
-- **Web Dashboard:** Streamlit
-- **Logging (Optional):** SQLite (`sqlite3`)
-
----
-
-## Model Evaluation Results (Test Set: 1,409 Customers)
+## Model Evaluation Results (Telco Test Set: 1,409 Customers)
 
 | Model | Accuracy | Precision | Recall | F1-Score |
 |---|---|---|---|---|
@@ -53,48 +61,33 @@ churn-prediction/
 
 ## How to Run Locally (Windows)
 
-1. **Activate virtual environment:**
-   ```powershell
-   .\venv\Scripts\Activate.ps1
-   ```
-2. **Run pipeline scripts (optional if `models/churn_model.joblib` already exists):**
-   ```powershell
-   python src/data_loader.py
-   python src/preprocess.py
-   python src/eda.py
-   python src/feature_selector.py
-   python src/evaluate.py
-   python src/predict.py
-   ```
-3. **Launch the Streamlit dashboard:**
-   ```powershell
-   streamlit run app.py
-   ```
-   Open the URL shown in the terminal (usually `http://localhost:8501`).
+```powershell
+.\venv\Scripts\Activate.ps1
+python api.py
+```
+Then open **http://127.0.0.1:8000** in your browser. Both the frontend website and the REST API run together automatically.
 
 ---
 
-## How to Deploy Online for Free (Streamlit Community Cloud)
+## How to Deploy Online (Vercel Frontend + Render API)
 
-So anyone can access your project online and upload their own CSV data:
+### Step 1: Push Latest Code to GitHub
+```powershell
+git add .
+git commit -m "Add Vercel frontend, FastAPI backend, and user authentication"
+git push
+```
 
-1. **Create a GitHub repository** (e.g., `customer-churn-prediction`) and push this project folder (`.gitignore` already excludes `venv/`).
-   - Make sure `app.py`, `requirements.txt`, `src/`, `data/customer_churn.csv`, `data/eda_charts/`, and `models/` are included in the repository.
-2. Go to **[share.streamlit.io](https://share.streamlit.io/)** and sign in with GitHub.
-3. Click **New app**, select your repository, branch (`main`), and main file path (`app.py`).
-4. Click **Deploy!** — in 1–2 minutes you will get a public `.streamlit.app` link anyone can open from any browser or phone.
+### Step 2: Deploy Python ML API on Render (Free)
+1. Go to **[render.com](https://render.com/)** and sign in with GitHub.
+2. Click **New +** → **Web Service** (or **Blueprint** to auto-read `render.yaml`).
+3. Select your `customer-churn-prediction` repo:
+   - **Build Command:** `pip install -r requirements-api.txt`
+   - **Start Command:** `uvicorn api:app --host 0.0.0.0 --port $PORT`
+4. Copy your live Render API URL (e.g., `https://churnguard-api.onrender.com`).
 
----
-
-## Screenshots Checklist for B.Tech Project Report
-
-Capture these screenshots while running the app and scripts for your report/PPT:
-
-- [ ] **Terminal Output:** `python src/data_loader.py` (Dataset shape & summary)
-- [ ] **Terminal Output:** `python src/evaluate.py` (Model comparison table & confusion matrices)
-- [ ] **Dashboard — Overview:** KPI cards & dataset preview
-- [ ] **Dashboard — EDA & Insights:** Churn distribution, Contract type, Tenure, Monthly Charges, Heatmap & Feature Importance
-- [ ] **Dashboard — Model Results:** Accuracy/F1 table + Model comparison bar chart + Confusion matrices
-- [ ] **Dashboard — Single Customer Prediction:** High-risk sample prediction + probability bar + retention recommendations
-- [ ] **Dashboard — Batch CSV Prediction:** Uploaded CSV results table + Download Predictions button
-- [ ] **Live Web URL:** Browser screenshot showing the deployed `.streamlit.app` website
+### Step 3: Deploy Website on Vercel (`*.vercel.app`)
+1. Paste your Render API URL into `frontend/config.js` (`RENDER_API_URL`) and push to GitHub (or configure it anytime inside the website's top-right **Connect API** button).
+2. Go to **[vercel.com](https://vercel.com/)** → sign in with GitHub → **Add New Project**.
+3. Import `customer-churn-prediction` (`vercel.json` is already configured to serve `frontend/`) and click **Deploy**.
+4. Your website is now live on `https://your-project.vercel.app`!
